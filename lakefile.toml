@@ -1,7 +1,12 @@
 name = "CausalIntegrityV2"
-version = "0.2.1"
-defaultTargets = ["CausalIntegrityV2"]
+version = "0.2.2"
+defaultTargets = ["CausalIntegrityV2", "causal_gate_cli"]
 
 [[lean_lib]]
 name = "CausalIntegrityV2"
 srcDir = "formalizations"
+
+[[lean_exe]]
+name = "causal_gate_cli"
+srcDir = "cli"
+root = "CausalGateCLI"

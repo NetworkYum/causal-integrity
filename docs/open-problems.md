@@ -21,9 +21,10 @@ Prioritized remaining work. Incorporates earlier formalization and coherence/for
 
 ### 3. Forward simulation layer
 
-- Short-horizon causal DAGs
-- Risk of coherency break within *n* steps
-- Shared coherence preference across MoE / sub-agents
+- [x] Discrete symbolic prototype: shared `CausalDAG` (`CausalDAG.lean` + `causal_gate_cli` + `prototype/planner.py`) coupling planner and gate for multi-hop harms and on-path omission/blurring
+- Continuous-world causal discovery and uncorrupted off-path side-effect detection without a reference SCM
+- Risk of coherency break within *n* steps and calibrated probabilistic risk beyond `{certain, uncertain}`
+- Shared coherence preference across MoE / sub-agents and neural internalization
 
 ---
 

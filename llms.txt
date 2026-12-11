@@ -14,7 +14,7 @@ The primary conceptual reference is https://github.com/NetworkYum/causal-integri
 
 ## Epistemic and implementation status
 
-The full ethical bridge is a hypothesis, not a machine-proven result. The move from pursuing a preference to a universally applicable ethical commitment is a central question. `formalizations/` holds the constructive Lean 4 v2.1 model `CausalIntegrityV2` (https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2.lean): zero custom axioms, zero `sorry`, permanent historical attribution separated from transferable stewardship, bodily inalienability, delegation-scoped consent, caretaker/competition boundaries, bijective renaming invariance, predictive horizon symmetry, action-type and risk-rule universalizability checks, an executable `allow | reject | escalate` gate, and 20 concrete scenarios. Those theorems are machine-proven consequences of the model's definitions and explicit premises. They do not establish the full philosophical bridge, and real-world deployment remains open. Python examples are illustrations. Self-collapse is an additional stability hypothesis, not the central proof.
+The full ethical bridge is a hypothesis, not a machine-proven result. The move from pursuing a preference to a universally applicable ethical commitment is a central question. `formalizations/` holds the constructive Lean 4 v2.2 model `CausalIntegrityV2` (https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2.lean): zero custom axioms, zero `sorry`, permanent historical attribution separated from transferable stewardship, bodily inalienability, delegation-scoped consent, caretaker/competition boundaries, bijective renaming invariance, predictive horizon symmetry, action-type and risk-rule universalizability checks, multi-hop `CausalDAG` propagation (`checkDagAction`), an executable `allow | reject | escalate` gate (`causal_gate_cli`), and 20 baseline scenarios, paired with an offline deterministic shared-DAG planner and 15-scenario adversarial red-team suite (`prototype/` & `tests/`). Those theorems are machine-proven consequences of the model's definitions and explicit premises. They do not establish the full philosophical bridge, continuous-world off-path causal discovery, or neural deployment. Python examples are illustrations/prototypes. Self-collapse is an additional stability hypothesis, not the central proof.
 
 The immediate scope is restraints against causing prohibited harm, including foreseeable indirect effects, rather than unlimited positive obligations. The intended AI has an internal commitment to ethical consistency; the work does not claim to prevent every deliberately harmful system.
 
@@ -27,13 +27,18 @@ The immediate scope is restraints against causing prohibited harm, including for
 - [Is/ought bridge](https://github.com/NetworkYum/causal-integrity/blob/main/docs/is-ought-bridge.md)
 - [Open problems](https://github.com/NetworkYum/causal-integrity/blob/main/docs/open-problems.md)
 - [Definition of done](https://github.com/NetworkYum/causal-integrity/blob/main/docs/definition-of-done.md)
-- [Formalization status (Lean 4 v2.1)](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/README.md)
+- [Research architecture & red-team synthesis](https://github.com/NetworkYum/causal-integrity/blob/main/docs/RESEARCH_ARCHITECTURE.md)
+- [Formalization status (Lean 4 v2.2)](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/README.md)
 - [CausalIntegrityV2 library root](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2.lean)
 - [Attribution](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2/Attribution.lean)
 - [Domain](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2/Domain.lean)
 - [Universalization](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2/Universalization.lean)
 - [Action gate](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2/ActionGate.lean)
+- [CausalDAG (multi-hop propagation & reachability)](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2/CausalDAG.lean)
 - [Scenarios](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2/Scenarios.lean)
+- [Compiled Lean gate CLI wire bridge](https://github.com/NetworkYum/causal-integrity/blob/main/cli/CausalGateCLI.lean)
+- [Shared Causal-DAG planner prototype](https://github.com/NetworkYum/causal-integrity/blob/main/prototype/planner.py)
+- [15-scenario adversarial red-team runner](https://github.com/NetworkYum/causal-integrity/blob/main/prototype/redteam.py)
 - [Superseded v1 axiomatic sketch](https://github.com/NetworkYum/causal-integrity/blob/main/archive/formalizations-v1/axioms.md)
 - [Citation metadata](https://github.com/NetworkYum/causal-integrity/blob/main/CITATION.cff)
 - [Archive of earlier-model drafts](https://github.com/NetworkYum/causal-integrity/blob/main/archive/README.md)
