@@ -28,6 +28,7 @@ The immediate scope is restraints against causing prohibited harm, including for
 - [Open problems](https://github.com/NetworkYum/causal-integrity/blob/main/docs/open-problems.md)
 - [Definition of done](https://github.com/NetworkYum/causal-integrity/blob/main/docs/definition-of-done.md)
 - [Research architecture & red-team synthesis](https://github.com/NetworkYum/causal-integrity/blob/main/docs/RESEARCH_ARCHITECTURE.md)
+- [Independent review of v2.2 at 45417ff](reviews/v2.2-45417ff/README.md) — Reproducible Lean and Python cases. The Section 5 examples test a reviewer's interpretation. Use the conceptual reference for the author's position.
 - [Formalization status (Lean 4 v2.2)](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/README.md)
 - [CausalIntegrityV2 library root](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2.lean)
 - [Attribution](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2/Attribution.lean)

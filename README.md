@@ -10,6 +10,8 @@ The proposed ethical extension is that an agent cannot coherently rely on agency
 
 The **primary conceptual reference** is [docs/CONCEPTS.md](docs/CONCEPTS.md). It preserves the intended argument independently of earlier implementations, including Section 4 (predictive horizon symmetry), Section 5 (role-universalization over action types, demonstrated preference, and trust collapse), and Section 7 (delegation-scoped consent and reciprocal background risk vs. paralysis).
 
+The [v2.2 review and reproducible cases](reviews/v2.2-45417ff/README.md) examine what the gate checks when an effect occurs after the goal, how far permission and defense extend, and whether accepting a rule entails wanting every outcome it permits. The review records behavior at `45417ff` and keeps the philosophical questions open for discussion.
+
 ## The argument, before the implementation
 
 1. **Purposeful action relies on causal structure.** Pursuing a goal presupposes that actions can influence outcomes. This requires neither perfect prediction nor every action succeeding.
