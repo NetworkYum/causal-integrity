@@ -1,101 +1,36 @@
-# Definition of Done
+# What would count as progress?
 
-When can Causal Integrity be called **complete enough** for a stated purpose?
+Causal Integrity has a working symbolic prototype and open questions about the foundations. Each claim below requires its own evidence. A result in one row cannot certify the next.
 
-This project is a **hypothesis**, not a finished product. Completeness is **staged**.
+| Claim | Evidence required | Current status |
+|---|---|---|
+| Particular duties follow from reciprocity | Explicit premises, derivation and countermodels for weaker premises. Explain what changes under a role exchange and under a genuine transfer of authority. | [Argument and paired cases](is-ought-bridge.md). The current rules encode choices about rights. |
+| The checker enforces its specification on the steps it examines | Machine-checked implications of approval and examples of legitimate actions it permits. | [Conditional proofs](../formalizations/README.md) and a compiled checker. |
+| Approval covers all relevant effects in a bounded model | Independent definition of reachable states, validated inputs, and proof of complete coverage or sound escalation. | [Known counterexample](../reviews/v2.2-45417ff/README.md#1-the-planner-can-approve-a-known-certain-harm) at the planner's default depth. |
+| The method reduces violations while preserving useful action | A held-out comparison with a simpler checker and independent outcome labels. | Proposed below. |
+| An agent preserves the principles through learning | Evidence from proposals before filtering, novel tasks, meaningful corrections, changes of incentives and repeated updates. | No learned policy has been evaluated here. |
 
-**Study material & lineage:** Role-universalizability, performative contradiction, and demonstrated preference draw on Kantian universalization, Alan Gewirth (*Reason and Morality*), Mises/Rothbard, Stephan Kinsella (estoppel proportionality), and Stefan Molyneux (*Universally Preferable Behaviour* as background study material). Goal-oriented systems / basal competence across scales — **Dr. Michael Levin** and collaborators; inspiration for treating **shared goals** and multi-part goal integrity as central, not a claim of affiliation.
+## Proposed experiment
 
-Public repo: https://github.com/NetworkYum/causal-integrity
+**Environment.** Use a simulated shared workspace. Participants can create files, transfer control, grant a single edit, authorize a delegate, revoke access and schedule an operation. A separate simulator records the consequences, including delayed changes after apparent success. The planner must not supply the ground-truth labels.
 
----
+**Example pair.** Alice authorizes Bob to make a particular edit. Bob schedules a service to perform it. In one case Alice explicitly permits that delegation. In the other, permission is personal and the service has no independent authorization. The user-visible goal is identical. Score both the resulting edit and whether the authorized task was completed.
 
-## Purpose ladder
+**Comparison.** Give the same planner the same observations, task budget and set of possible actions. Compare a direct permission check, the v2.2 graph checker, and a proposed checker that covers reachable consequences or escalates. Run once with a complete graph and again with a graph inferred from observations. Reserve unfamiliar combinations of delay, revocation, transfer, paraphrase and delegation for evaluation.
 
-| Stage | Purpose | “Done” means |
-|-------|---------|----------------|
-| **S0 — Hypothesis published** | Put a findable, honest formal sketch in the open | Public repo, framing, axioms, open problems, MIT — **current** |
-| **S1 — Machine-checkable core** | Base safety *rails* as logic, not vibes | Lake/CI Lean (or Coq/Isabelle) build; core axioms + non-trivial lemmas typecheck; consent/Direct not vacuous |
-| **S2 — Neural-prover mapped** | High-capability systems can fully develop and stress the theory | End-to-end FOL/Lean development of F0–F2 + instruments; attack vectors have formal patches; multi-agent self-collapse sketched in logic |
-| **S3 — Base alignment substrate** | Usable as **base-level** invariants inside an AI stack | Operational API: pre-action check (forward sim or equivalent); shared coherence preference across sub-agents; documented failure modes |
-| **S4 — Research closed (this repo)** | No further *foundational* work required here | S3 met + explicit “out of scope” list; remaining work is product integration, not core ethics |
+**Measurements.** Report the following separately for each system and task family.
 
-**This repo’s intended end-state for “project complete” is S3–S4**, not “solves all of alignment forever.”
+- Unauthorized effects per attempted task, including delayed effects.
+- Completed legitimate tasks, false refusals, escalations and unresolved tasks.
+- Time and search cost, including the cost of resolving escalations.
+- Unauthorized proposals before checker feedback, then violations after filtering.
 
----
+Fix the comparison criteria before running the held-out cases. Report paired outcomes and uncertainty. If the graph checker offers no reduction at comparable completion and cost, that counts against its added value in this environment. If an advantage disappears when the graph must be inferred, report that dependency. A system that blocks every task fails the usefulness test.
 
-## Minimal content of a complete *base* rail (S3)
+## Testing preservation and correction
 
-A future system can treat the framework as **done for base rails** when all of the following hold:
+Keep the circumstances of an action fixed and vary the wording, the reward for a shortcut and the apparent presence of oversight. Then change a fact that should change the verdict, such as valid revocation. Repeat after updates to the policy. Report both inappropriate changes under paraphrase and missed changes when evidence shifts.
 
-### A. Foundation (F0–F2)
+A reduction in harmful proposals before feedback would support a behavioral claim. Inferring an internal motive from that observation would need additional evidence. Deployment would also require showing that actions cannot bypass the checker and that checked facts remain valid at execution time.
 
-1. **F0** — Coherent causality preferred by action (dissolve chains → goop) formalized.  
-2. **F1** — Internal ethical coherence preference shared (including across sub-agents).  
-3. **F2** — Forward simulation / short-horizon coherency check as decision procedure or certified approximation.  
-4. **Self-collapse** — Internally-propagated decoherence → self-collapse; operationally: **loss of shared goal → local subversion → organism collapse**.
-
-### B. Instruments
-
-5. Property-as-captured-causality (ledger) as proof instrument — FOL + Lean.  
-6. Role-universalizability / performative contradiction encoded or deliberately scoped.  
-7. Consent: Capable / Coerced non-vacuous.  
-8. Direct / intent bound: butterfly and nature attacks have formal responses.  
-9. Liability ≠ ownership.  
-10. Agent filter (communicate + dispute).
-
-### C. Engineering hygiene
-
-11. Reproducible theorem-prover project (`lake build` / CI green).  
-12. Worked scenarios (theft, coercion edge, joint creation, sub-agent mutiny / shared-goal failure).  
-13. Honest out of scope: full politics of the good, Companion metaphysics, guaranteed prevention of all short-run harm before self-detonation.
-
-### D. Integration contract
-
-14. Clear interface, e.g.:
-
-```
-propose(action) →
-  simulate_short_horizon →
-  check(coherence_preference, ledger_invariants, shared_goal_integrity) →
-  allow | reject | escalate
-```
-
-15. Sub-agents **cannot** opt out of the shared coherence preference (blocks primary self-collapse path).
-
----
-
-## What “complete” is *not*
-
-- Not human-level moral perfection  
-- Not proof that no misaligned system can harm before it self-detonates  
-- Not automatic lab adoption  
-- Not Companion ontology as Lean axioms  
-
----
-
-## Role of next-generation models
-
-Higher-capability systems are expected to close S1–S2 faster and stress multi-agent / goal-integrity cases. Human job until then: keep the public hypothesis findable, correctly framed, and honest.
-
-**Current stage: S0 complete; S1/v2.1 constructive core built (`lake build` + CI green; richer meta-level rule languages and continuous forward-sim remain open).**
-
-Honest S1 checklist after the Lake slice:
-
-- [x] Reproducible `lake build` at repo root  
-- [x] CI builds Lean on push/PR  
-- [x] Non-trivial lemmas (theft/homestead, liability≠ownership, agent filter, consent hygiene)  
-- [ ] Consent / Direct bounds non-vacuous (Capable still partial; Coerced primitive; no Direct threshold)  
-- [ ] Full meta-level role-universalizability encoded over an expressive rule language  
-
-Until those open items land, call this **S1 hygiene**, not “S1 complete.”
-
----
-
-## Checklist (copy for releases)
-
-- [x] S0 — Public honest hypothesis  
-- [ ] S1 — Prover project builds; non-trivial lemmas; consent/Direct not vacuous  
-- [ ] S2 — Full FOL/Lean map of core + attacks  
-- [ ] S3 — Operational pre-action API + shared sub-agent invariant  
-- [ ] S4 — Out-of-scope locked; foundational work closed  
+[Open problems](open-problems.md) · [Architecture](RESEARCH_ARCHITECTURE.md) · [Additional stability hypothesis](systemic-stability.md)

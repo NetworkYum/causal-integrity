@@ -1,47 +1,29 @@
 # Causal Integrity
 
-> Early AI alignment research hypothesis: whether the causal commitments implicit in purposeful action can ground consistent restraints against causing harm.
+> Independent AI alignment research on reciprocal ethical constraints and foreseeable indirect harm. The artifact is a finite Lean 4 action checker with an offline Python planner.
 
-Repository: https://github.com/NetworkYum/causal-integrity
+The author treats consistency, universality and reciprocity as logically prior to physical action. Physical conduct gives evidence of preferences and causal contributions. Pursuing control alone does not establish entitlement. The immediate goal is an agent that wants to respect negative duties and checks its own plans. Internal motivation, discovery of all relevant effects and robustness through learning remain open.
 
-## Core argument
+## Argument and scope
 
-Purposeful action relies on causal regularity. Communication itself relies on effects being produced and received. Actual causal contributions cannot be erased by an actor's preference. The author proposes that consistently recognizing agency, attribution, and preference pursuit grounds restraints against violating other agents, and seeks an AI that wants to embody those restraints and checks its actions against foreseeable consequences.
+- [Research brief](docs/ABSTRACT.md) — Scope, strongest failure case and three focused questions for review.
+- [Primary conceptual reference](docs/CONCEPTS.md) — Preserved source discussion. Section 4 covers predictive symmetry. Section 5 covers UPB over action types, demonstrated preference and trust collapse. Section 7 covers delegation and reciprocal risk.
+- [Author's later clarifications](docs/framing.md) — Read alongside Section 5. Distinguishes ethical validity from its discovery and rejects the inference from pursuing control to entitlement.
+- [Is/ought argument](docs/is-ought-bridge.md) — Conditional result, remaining derivation and paired examples.
 
-At the foundational level, ownership means causal attribution. It must be distinguished from moral responsibility and exclusive property entitlement. Property examples illustrate the argument; conventional property law is not the foundation.
+## Evidence
 
-The primary conceptual reference is https://github.com/NetworkYum/causal-integrity/blob/main/docs/CONCEPTS.md. Section 4 covers predictive horizon symmetry; Section 5 develops role-universalizability over action types rather than momentary preferences, together with demonstrated preference and trust collapse; Section 7 covers delegation-scoped consent and reciprocal background risk versus zero-risk paralysis and engineered risk-loading.
+- [Proof guide](formalizations/README.md) — Theorems, premises, limits and build commands.
+- [Graph checker](formalizations/CausalIntegrityV2/CausalDAG.lean) — Approval covers the root and propagated steps. The theorem does not establish complete coverage of reachable consequences.
+- [Planner](prototype/planner.py) — The safety depth defaults to the effective goal depth. The optional reference graph and profile diagnostics have distinct roles.
+- [Architecture](docs/RESEARCH_ARCHITECTURE.md) — Event histories, path-local state, selection and test coverage.
+- [AI-assisted v2.2 review](reviews/v2.2-45417ff/README.md) — Additional Lean and Python cases at 45417ff. Known effects after success can escape checking. The constructed cases are not deployment statistics.
+- [Recorded output](reviews/v2.2-45417ff/observations.txt) — Depth sweep, harmless controls, repeated use and risk-profile selection.
 
-## Epistemic and implementation status
+## Further research
 
-The full ethical bridge is a hypothesis, not a machine-proven result. The move from pursuing a preference to a universally applicable ethical commitment is a central question. `formalizations/` holds the constructive Lean 4 v2.2 model `CausalIntegrityV2` (https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2.lean): zero custom axioms, zero `sorry`, permanent historical attribution separated from transferable stewardship, bodily inalienability, delegation-scoped consent, caretaker/competition boundaries, bijective renaming invariance, predictive horizon symmetry, action-type and risk-rule universalizability checks, multi-hop `CausalDAG` propagation (`checkDagAction`), an executable `allow | reject | escalate` gate (`causal_gate_cli`), and 20 baseline scenarios, paired with an offline deterministic shared-DAG planner and 15-scenario adversarial red-team suite (`prototype/` & `tests/`). Those theorems are machine-proven consequences of the model's definitions and explicit premises. They do not establish the full philosophical bridge, continuous-world off-path causal discovery, or neural deployment. Python examples are illustrations/prototypes. Self-collapse is an additional stability hypothesis, not the central proof.
-
-The immediate scope is restraints against causing prohibited harm, including foreseeable indirect effects, rather than unlimited positive obligations. The intended AI has an internal commitment to ethical consistency; the work does not claim to prevent every deliberately harmful system.
-
-## Primary reading
-
-- [Conceptual reference (primary)](https://github.com/NetworkYum/causal-integrity/blob/main/docs/CONCEPTS.md): intended argument; Section 5 covers role-universalization over action types, demonstrated preference, and trust collapse.
-- [README: argument and status](https://github.com/NetworkYum/causal-integrity/blob/main/README.md)
-- [Abstract](https://github.com/NetworkYum/causal-integrity/blob/main/docs/ABSTRACT.md)
-- [Framing](https://github.com/NetworkYum/causal-integrity/blob/main/docs/framing.md)
-- [Is/ought bridge](https://github.com/NetworkYum/causal-integrity/blob/main/docs/is-ought-bridge.md)
-- [Open problems](https://github.com/NetworkYum/causal-integrity/blob/main/docs/open-problems.md)
-- [Definition of done](https://github.com/NetworkYum/causal-integrity/blob/main/docs/definition-of-done.md)
-- [Research architecture & red-team synthesis](https://github.com/NetworkYum/causal-integrity/blob/main/docs/RESEARCH_ARCHITECTURE.md)
-- [Independent review of v2.2 at 45417ff](reviews/v2.2-45417ff/README.md) — Reproducible Lean and Python cases. The Section 5 examples test a reviewer's interpretation. Use the conceptual reference for the author's position.
-- [Formalization status (Lean 4 v2.2)](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/README.md)
-- [CausalIntegrityV2 library root](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2.lean)
-- [Attribution](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2/Attribution.lean)
-- [Domain](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2/Domain.lean)
-- [Universalization](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2/Universalization.lean)
-- [Action gate](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2/ActionGate.lean)
-- [CausalDAG (multi-hop propagation & reachability)](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2/CausalDAG.lean)
-- [Scenarios](https://github.com/NetworkYum/causal-integrity/blob/main/formalizations/CausalIntegrityV2/Scenarios.lean)
-- [Compiled Lean gate CLI wire bridge](https://github.com/NetworkYum/causal-integrity/blob/main/cli/CausalGateCLI.lean)
-- [Shared Causal-DAG planner prototype](https://github.com/NetworkYum/causal-integrity/blob/main/prototype/planner.py)
-- [15-scenario adversarial red-team runner](https://github.com/NetworkYum/causal-integrity/blob/main/prototype/redteam.py)
-- [Superseded v1 axiomatic sketch](https://github.com/NetworkYum/causal-integrity/blob/main/archive/formalizations-v1/axioms.md)
-- [Citation metadata](https://github.com/NetworkYum/causal-integrity/blob/main/CITATION.cff)
-- [Archive of earlier-model drafts](https://github.com/NetworkYum/causal-integrity/blob/main/archive/README.md)
-
-Machine-proven consequences in `CausalIntegrityV2` are distinct from modeling premises. Superseded earlier-model documents in https://github.com/NetworkYum/causal-integrity/blob/main/archive/README.md, including the v1 sketch at https://github.com/NetworkYum/causal-integrity/blob/main/archive/formalizations-v1/, are historical drafts, not authoritative. Their terminology and claims need to be read alongside https://github.com/NetworkYum/causal-integrity/blob/main/docs/CONCEPTS.md and the README's distinctions between foundation, hypothesis, assumptions, and implementation.
+- [Open problems](docs/open-problems.md) — Coverage, reciprocity, temporal authority, observation and resistance to misleading descriptions.
+- [Evaluation plan](docs/definition-of-done.md) — Proposed controlled comparisons. No learned policy has been evaluated.
+- [Stability hypothesis](docs/systemic-stability.md) — Supplementary question about shared goals.
+- [Archive](archive/README.md) — Historical drafts and the superseded v1 model.
+- [Citation](CITATION.cff)

@@ -1,6 +1,6 @@
-# Causal Integrity v2.2 · Independent review
+# Causal Integrity v2.2 · Reproducible review cases
 
-This AI-assisted review examines [commit 45417ff](https://github.com/NetworkYum/causal-integrity/tree/45417ff7a43c48c43427e0454a3ff930246b4d88) as of 17 December 2026. The [conceptual reference](../../docs/CONCEPTS.md) states the author's position. The observations below describe the behavior of v2.2. The philosophical examples are the reviewer's interpretations, open to challenge.
+This AI-assisted project review examines [commit 45417ff](https://github.com/NetworkYum/causal-integrity/tree/45417ff7a43c48c43427e0454a3ff930246b4d88) as of 17 December 2026. The [conceptual reference](../../docs/CONCEPTS.md) records the original exchange. The [author's subsequent clarification](../../docs/framing.md) distinguishes the pursuit of control from entitlement and places reciprocity before physical evidence. The observations below describe the behavior of v2.2. The philosophical examples are the reviewer's interpretations, open to challenge.
 
 [Reproduce the results](#reproduction) · [Lean examples](Review.lean) · [Python experiments](review_cases.py) · [Recorded output](observations.txt)
 
@@ -45,7 +45,7 @@ A continuing threat may justify more than one response. The model needs a way to
 
 ## Open questions about Section 5
 
-The [author's account of role-universalization](../../docs/CONCEPTS.md#5-preferences-and-role-universalization) asks which action types can be consistently preferred across roles. The examples below test narrower inferences about permission, preference and justification. A reply can challenge whether these examples capture the intended reasoning.
+The [author's account of role-universalization](../../docs/CONCEPTS.md#5-preferences-and-role-universalization) asks which action types can be consistently preferred across roles. The examples below test narrower inferences about permission, preference and justification. The author has since rejected the first inference below. The examples remain useful for distinguishing the claims.
 
 The strongest conditional argument concerns justification. If I claim protection solely because I am a purposeful agent, I owe the same conclusion to another agent with the same qualifying features. My identity cannot supply an exception to a reason that never mentioned it. The last theorem in [Review.lean](Review.lean) isolates that conditional result.
 
@@ -64,7 +64,7 @@ Bidding and theft differ in a crucial respect. The examples leave out an existin
 
 This also connects to [Section 7](https://github.com/NetworkYum/causal-integrity/blob/45417ff/docs/CONCEPTS.md#L218-L227). The framework lets someone endorse reciprocal ordinary risk while preferring never to suffer its consequences. That same distinction between an acceptable rule and an unwanted outcome belongs in Section 5. An argument that rules out nonconsensual taking while permitting ordinary reciprocal risk would be a substantial advance.
 
-A productive target is to formalize a **claim of authority to exclude**. Suppose a holder invokes the rule that an agent with a particular history of creation, agreement and transfer may refuse access. Compare two otherwise identical histories, exchanging the speaker and the other holder. Derive the inconsistency of demanding that one's own refusal bind others while denying the equivalent refusal in the other history. Then identify precisely what additional premise turns bare pursuit into such a claim. An agent can be classified as acting wrongly under an accepted standard regardless of whether it personally holds contradictory beliefs.
+A productive target is to formalize a **claim of authority to exclude**. Suppose a holder invokes the rule that an agent with a particular history of creation, agreement and transfer may refuse access. Compare two otherwise identical histories, exchanging the speaker and the other holder. Derive the inconsistency of demanding that one's own refusal bind others while denying the equivalent refusal in the other history. Then ask which facts about the history establish a justified claim independently of bare pursuit. An agent can be classified as acting wrongly under an accepted standard regardless of whether it personally holds contradictory beliefs.
 
 ## Suggested experiments and documentation changes
 
@@ -74,7 +74,7 @@ A productive target is to formalize a **claim of authority to exclude**. Suppose
 
 **Separate compliance from commitment.** Record proposed actions before gate feedback and actual effects after the gate. In simulation, vary whether the agent expects oversight, whether shortcuts pay and whether it can seek clarification. Evidence of fewer harmful proposals on held-out tasks would be progress toward internalization. Measuring only outcomes after filtering cannot distinguish an agent that wants to comply from a relentlessly opportunistic one caught every time.
 
-**Make the roadmap agree with the concept pack.** [Section 11](https://github.com/NetworkYum/causal-integrity/blob/45417ff/docs/CONCEPTS.md#L287-L293) makes self-collapse supplementary. The [S3 checklist](https://github.com/NetworkYum/causal-integrity/blob/45417ff/docs/definition-of-done.md#L27-L37) still requires it. The [formalization notes](https://github.com/NetworkYum/causal-integrity/blob/45417ff/formalizations/README.md#L49-L60) describe several broad problems as fixed. Replace those labels with the exact theorem, assumptions and a case outside its guarantee. The existing [two research tracks](https://github.com/NetworkYum/causal-integrity/blob/45417ff/docs/is-ought-bridge.md#L35-L40) offer a better organizing principle.
+**Documentation at the reviewed revision.** [Section 11](https://github.com/NetworkYum/causal-integrity/blob/45417ff/docs/CONCEPTS.md#L287-L293) makes self-collapse supplementary. The [S3 checklist](https://github.com/NetworkYum/causal-integrity/blob/45417ff/docs/definition-of-done.md#L27-L37) still requires it. The [formalization notes](https://github.com/NetworkYum/causal-integrity/blob/45417ff/formalizations/README.md#L49-L60) describe several broad problems as fixed. The updated [evaluation criteria](../../docs/definition-of-done.md) and [proof guide](../../formalizations/README.md) address these discrepancies. The existing [two research tracks](https://github.com/NetworkYum/causal-integrity/blob/45417ff/docs/is-ought-bridge.md#L35-L40) offer a better organizing principle.
 
 ## Research comparisons
 
@@ -92,4 +92,4 @@ lake env lean reviews/v2.2-45417ff/Review.lean
 python -B reviews/v2.2-45417ff/review_cases.py
 ```
 
-At the reviewed revision the Lean file compiles and the Python output matches [observations.txt](observations.txt). Later versions may change these results. To reproduce the original behavior, copy this review directory into the same relative location in a clean checkout of [45417ff](https://github.com/NetworkYum/causal-integrity/tree/45417ff7a43c48c43427e0454a3ff930246b4d88) and run the commands there.
+At the reviewed revision the Lean file compiles and the Python output matches [observations.txt](observations.txt). Later versions may change these results. For a [pinned checkout containing both the experiments and the reviewed code](https://github.com/NetworkYum/causal-integrity/tree/40f174345cfdf5017fed9c35d27c3ad941349cea), run `git switch --detach 40f174345cfdf5017fed9c35d27c3ad941349cea` in a clean clone that includes the review commit.

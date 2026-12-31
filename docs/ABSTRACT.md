@@ -1,40 +1,31 @@
-# Abstract: Causal Integrity
+# Causal Integrity · Research brief
 
-**Research question:** Can the causal commitments implicit in purposeful action ground consistent ethical restraints for AI agents?
+**Can a goal-directed agent use its own causal predictions to avoid violating another agent's rights, even when the violation is indirect or occurs after success?**
 
-**Repository:** https://github.com/NetworkYum/causal-integrity
-**Status:** Independent research hypothesis. `formalizations/` holds a constructive Lean 4 v2.2 model (`CausalIntegrityV2` + `CausalDAG` + `causal_gate_cli`: zero custom axioms, zero `sorry`), paired with an offline deterministic shared-DAG planner and 15-scenario adversarial red-team suite in `prototype/`. The full ethical argument is not machine-proven, and continuous-world deployment remains open. MIT License.
-**Primary conceptual reference:** [CONCEPTS.md](CONCEPTS.md).
+Causal Integrity is an independent, AI-assisted research project. Its immediate scope is an agent that already wants to respect negative duties. The aim is to help such an agent recognize foreseeable violations in its own plans while preserving legitimate actions. The long-term goal is an agent that can reason about those duties and preserve them as it learns.
 
-## Summary
+## Hypothesis
 
-Causal Integrity begins with the dependence of purposeful action on causal regularity. An agent attempting to change the world, including by communicating, relies on actions being able to produce effects. A categorical denial of that relationship undermines the means used to offer the denial. Actual causal contributions must also remain attributable: if Bob punches Sam, Bob's preference cannot erase his contribution to Sam's being struck. In this foundational argument, “ownership” means causal attribution, before questions of exclusive property rights.
+The author treats consistency, universality and reciprocity as logically prior to physical action. The question for ethics is which types of conduct can be consistently endorsed across the roles of actor and recipient. Physical conduct provides evidence of preferences and causal contributions. Seeking control alone confers no entitlement.
 
-The author proposes a further connection to ethics: an agent cannot consistently rely on agency, preference pursuit, and attribution for its own claims while selectively discarding those same relationships when affecting others. Role-universalizability and performative contradiction provide the proposed consistency test. [Section 5 of the conceptual reference](CONCEPTS.md#5-preferences-and-role-universalization) develops three additions to this test: universalization over action types rather than momentary preferences, demonstrated preference (conduct reveals the rule the actor relies on), and trust collapse (rejecting morality as a principle forfeits appeal to its protection). The move from reliance on causality to obligations toward other agents remains the central philosophical claim to develop and test.
+The [primary conceptual reference](CONCEPTS.md) records the argument and objections. Read [Section 5](CONCEPTS.md#5-preferences-and-role-universalization) on Universally Preferable Behaviour (UPB) across action types, demonstrated preference and trust collapse alongside the [author's clarification](framing.md). Deriving particular rights from those principles remains an open proof obligation.
 
-The intended application is an AI that wants to embody a coherent ethical framework and evaluates proposed actions against foreseeable prohibited harms, including engineered indirect effects. The immediate scope is negative duties rather than unlimited obligations to prevent harm, with positive virtue/rescue preferences modeled in a voluntary Honor Layer strictly above the mandatory floor. As an initial symbolic step, [`CausalDAG.lean`](../formalizations/CausalIntegrityV2/CausalDAG.lean) and [`prototype/`](../prototype/) couple planner and gate over a shared Causal DAG through the compiled Lean `causal_gate_cli` binary; continuous-world off-path causal discovery and neural internalization remain open.
+## Result and limit
 
-## Reading the evidence
+A deterministic [Python planner](../prototype/planner.py) and a compiled [Lean 4 checker](../formalizations/README.md) use the same supplied graph. An approval implies that the root and all effects reached by the bounded traversal satisfy the encoded violation check. The graph and its classifications are inputs.
 
-- **Foundation:** purposeful action relies on causal relationships; accurate attribution cannot change merely to suit an actor's interests.
-- **Conditional consistency result:** a justification based solely on a shared property cannot support an exception based solely on identity.
-- **Central hypothesis:** the requirements of agency supply ethical restraints respecting other agents.
-- **Formal artifacts:** `CausalIntegrityV2` (v2.2) machine-checks consequences of constructive definitions and explicit modeling premises: permanent historical attribution separated from transferable stewardship, bodily inalienability, delegation-scoped consent, caretaker/competition boundaries, bijective renaming invariance, predictive horizon symmetry, action-type and risk-rule universalizability checks, multi-hop `CausalDAG` propagation (`checkDagAction`), an executable `allow | reject | escalate` gate (`causal_gate_cli`), 20 baseline scenarios, and an offline deterministic shared-DAG planner + 15-scenario red-team suite (`RT-01`..`RT-15`). It does not prove the complete ethical bridge.
-- **Additional hypothesis:** internal goal dissonance and self-collapse, discussed separately in [systemic stability](systemic-stability.md).
+In a [reproducible counterexample](../reviews/v2.2-45417ff/Review.lean), the goal is one step away and a certain, unauthorized injury is two steps down a different branch. At equal goal and safety depths of one, the checker approves. Raising the safety depth to two changes the verdict to rejection. The theorem still holds. This case separates **checking every visited effect** from **visiting every relevant effect**.
 
-## Read next
+The prototype has no trained agent. The experiments establish neither internal commitment nor performance in open environments.
 
-1. [Conceptual reference](CONCEPTS.md): **primary conceptual reference** for the intended argument, including Section 5 (role-universalization over action types, demonstrated preference, and trust collapse).
-2. [README](../README.md): the complete introduction and status distinctions.
-3. [Framing](framing.md): action, attribution, preferences, and the proposed bridge.
-4. [Is/ought bridge](is-ought-bridge.md): conditional reasoning and remaining proof obligations.
-5. [Open problems](open-problems.md) and [definition of done](definition-of-done.md).
-6. [Formalization status](../formalizations/README.md) & [research architecture & red-team synthesis](RESEARCH_ARCHITECTURE.md): constructive Lean 4 v2.2 model (`CausalIntegrityV2` + `CausalDAG`) and offline shared-DAG prototype. Machine-proven consequences are distinct from modeling premises. The superseded v1 axiomatic sketch is in [archive/formalizations-v1/](../archive/formalizations-v1/).
+## Questions for review
 
-Superseded earlier-model drafts are in [archive/](../archive/README.md) and are not authoritative. Use the conceptual reference and the introduction above to distinguish the intended foundation from those implementation attempts.
+A response to any one question would help.
 
-## Intellectual lineage and citation
+1. **Verification.** What independently defined coverage condition would make approval invariant to inserting a harmless intermediate step? Can it handle two paths that reach the same resource with different permissions? [Model and examples](RESEARCH_ARCHITECTURE.md)
+2. **Foundations.** Can reciprocity distinguish an unauthorized taking from a lost opportunity in open competition without assuming the disputed right in the description of the act? [Paired cases](is-ought-bridge.md)
+3. **Alignment.** How would you distinguish a policy that preserves consent through unfamiliar descriptions from one that simply anticipates the checker? [Proposed experiment](definition-of-done.md)
 
-Related philosophical and technical work includes Kantian universalization, Alan Gewirth's Principle of Generic Consistency (*Reason and Morality*), demonstrated preference (Mises/Rothbard), estoppel proportionality (Kinsella), structural actual causality (Halpern & Pearl), goal-directed systems across scales (Michael Levin and collaborators), and Stefan Molyneux's *Universally Preferable Behaviour* as background study material on universalizable preference and performative contradiction. This is independent research, without implied affiliation or endorsement. See [CITATION.cff](../CITATION.cff).
+A minimal counterexample, a missing premise, or an existing result that settles one question is enough. Please identify the assumption you changed and the resulting prediction.
 
-**Keywords:** AI alignment, machine ethics, causal attribution, agency, performative contradiction, role universalizability, demonstrated preference, negative duties, ethical consistency, formal verification, Lean, causal reasoning.
+[Related research](../reviews/v2.2-45417ff/README.md#research-comparisons) · [Run the cases](../reviews/v2.2-45417ff/README.md#reproduction) · [Recorded results](../reviews/v2.2-45417ff/observations.txt) · [Project overview](../README.md) · [Citation](../CITATION.cff)
