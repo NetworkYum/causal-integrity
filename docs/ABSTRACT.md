@@ -6,7 +6,9 @@ Causal Integrity is an independent, AI-assisted research project. Its immediate 
 
 ## Hypothesis
 
-The author treats consistency, universality and reciprocity as logically prior to physical action. The question for ethics is which types of conduct can be consistently endorsed across the roles of actor and recipient. Physical conduct provides evidence of preferences and causal contributions. Seeking control alone confers no entitlement.
+The author holds that **reciprocity is required for an ethical framework**. An agent can act without accepting any reciprocal obligation. The test of a rule is whether it can be consistently endorsed across the roles of actor and recipient. A separate question is whether the parties actually accept it. If one party demands protection while rejecting the same restraint when the roles reverse, the two cannot engage on the basis of a shared ethical commitment.
+
+Conduct provides evidence of preferences and causal contributions. Seeking control alone confers no entitlement.
 
 The [primary conceptual reference](CONCEPTS.md) records the argument and objections. Read [Section 5](CONCEPTS.md#5-preferences-and-role-universalization) on Universally Preferable Behaviour (UPB) across action types, demonstrated preference and trust collapse alongside the [author's clarification](framing.md). Deriving particular rights from those principles remains an open proof obligation.
 

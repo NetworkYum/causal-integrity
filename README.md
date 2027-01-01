@@ -33,7 +33,7 @@ The [experiment](reviews/v2.2-45417ff/review_cases.py) varies both branch length
 
 ## What the project proposes
 
-**Ethical validity.** The author treats consistency, universality and reciprocity as logically prior to physical action. On this Platonic view, an ethical relation can hold even if nobody observes it. The proposed test asks whether a type of conduct can be consistently endorsed from the positions of both actor and recipient.
+**Reciprocity.** The author holds that an ethical framework requires reciprocity. Anyone can act without accepting a mutual obligation. To engage with one another under a shared ethical rule, each participant must accept the same restraint they ask of the other when their roles are reversed. A person who invokes a rule only while it protects them can exploit another's commitment to it.
 
 **Application.** Purposeful action provides evidence of an agent's aims and the causal relationships it relies on. Pursuing control establishes no entitlement by itself. A person can make a chair, sell it and remain its maker while the buyer acquires authority over its use. The same standards of evidence should apply to causal contributions that benefit the actor and those that implicate the actor in harm.
 
