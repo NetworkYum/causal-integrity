@@ -2,7 +2,9 @@
 
 > Independent AI alignment research on reciprocal ethical constraints and foreseeable indirect harm. The artifact is a finite Lean 4 action checker with an offline Python planner.
 
-The author treats consistency, universality and reciprocity as logically prior to physical action. Physical conduct gives evidence of preferences and causal contributions. Pursuing control alone does not establish entitlement. The immediate goal is an agent that wants to respect negative duties and checks its own plans. Internal motivation, discovery of all relevant effects and robustness through learning remain open.
+The author holds that an ethical framework requires reciprocity. An agent can act without accepting reciprocal obligations. Distinguish a rule's universal validity from a participant's willingness to honor it when roles reverse. When one party claims a rule's protection and refuses to be bound by it, the parties cannot rely on a shared ethical agreement. The author calls this breakdown of mutual trust “trust collapse.”
+
+Physical conduct gives evidence of preferences and causal contributions. Pursuing control alone does not establish entitlement. The immediate goal is an agent that wants to respect negative duties and checks its own plans. Internal motivation, discovery of all relevant effects and robustness through learning remain open.
 
 ## Argument and scope
 

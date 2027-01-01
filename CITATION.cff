@@ -9,8 +9,9 @@ repository-code: "https://github.com/NetworkYum/causal-integrity"
 url: "https://github.com/NetworkYum/causal-integrity"
 abstract: >-
   Causal Integrity studies how an AI committed to reciprocal ethical constraints
-  could recognize foreseeable violations in its own plans. The author treats
-  consistency, universality and reciprocity as logically prior to physical action.
+  could recognize foreseeable violations in its own plans. The author holds
+  that an ethical framework requires reciprocity. An agent can act without
+  accepting the same restraints it asks others to observe.
   The project distinguishes historical causal attribution from authority over
   future use. A Lean 4 checker and a Python planner evaluate proposed actions
   on a shared, supplied graph. Approval rules out modeled violations at the root

@@ -1,6 +1,6 @@
 # Causal Integrity v2.2 · Reproducible review cases
 
-This AI-assisted project review examines [commit 45417ff](https://github.com/NetworkYum/causal-integrity/tree/45417ff7a43c48c43427e0454a3ff930246b4d88) as of 17 December 2026. The [conceptual reference](../../docs/CONCEPTS.md) records the original exchange. The [author's subsequent clarification](../../docs/framing.md) distinguishes the pursuit of control from entitlement and places reciprocity before physical evidence. The observations below describe the behavior of v2.2. The philosophical examples are the reviewer's interpretations, open to challenge.
+This AI-assisted project review examines [commit 45417ff](https://github.com/NetworkYum/causal-integrity/tree/45417ff7a43c48c43427e0454a3ff930246b4d88) as of 17 December 2026. The [conceptual reference](../../docs/CONCEPTS.md) records the original exchange. The [author's subsequent clarification](../../docs/framing.md) distinguishes the pursuit of control from entitlement and explains why a shared ethical framework requires reciprocity. The observations below describe the behavior of v2.2. The philosophical examples are the reviewer's interpretations, open to challenge.
 
 [Reproduce the results](#reproduction) · [Lean examples](Review.lean) · [Python experiments](review_cases.py) · [Recorded output](observations.txt)
 

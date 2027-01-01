@@ -2,15 +2,20 @@
 
 This note records the author's clarifications after the [conceptual reference](CONCEPTS.md) and the [v2.2 review](../reviews/v2.2-45417ff/README.md). The reference preserves the original discussion, including the collaborators' interpretations. Two distinctions matter for interpreting it.
 
-## 1. The order of justification
+## 1. Reciprocity and ethical participation
 
-The author takes a Platonic view of ethics. **Consistency, universality and reciprocity are logically prior to physical action.** Their validity does not depend on how often particular agents follow them, or on whether a society rewards them.
+**The author holds that an ethical framework requires reciprocity.** An agent can take physical action, pursue a goal and predict consequences without accepting any reciprocal obligation. For two agents to engage ethically with one another, each must accept the restraints they expect the other to honor in equivalent circumstances.
+
+Suppose Alice and Bob each own a chair on the same terms. Bob insists that Alice needs his permission to take his chair. When he refuses, she leaves it alone. Later, Bob takes Alice's chair over her objection, saying her refusal carries no weight because she cannot stop him. On the author's account, Bob is exploiting Alice's commitment to a rule he refuses to honor himself. While Bob claims that exemption, Alice cannot engage with him on the basis of a mutual ethical agreement.
+
+The author takes a Platonic view of ethical validity. A rule can remain valid and provide a standard for evaluating Bob's conduct even when Bob refuses to be bound by it.
 
 Consider the ratio of a Euclidean circle's circumference to its diameter. One can use the mathematical relation to evaluate an imperfect drawing. Measurements of the drawing can inform us about the drawing without changing the relation. The author proposes that ethical principles stand in a similar relation to conduct. The analogy explains the claim. A derivation of specific duties still needs an argument.
 
-Two different questions follow.
+Three questions follow.
 
 - **What makes a rule valid?** The proposed standard asks whether agents in the relevant roles could consistently abide by the rule together without transgressing against one another.
+- **Who accepts the rule?** An appeal to a principle when it protects the speaker leaves open whether the speaker will honor it when the other party needs its protection.
 - **Which rule applies here?** Physical evidence helps identify the actor, the affected party, their prior relationship, permissions, and the consequences of the proposed action.
 
 [Section 2](CONCEPTS.md#2-the-causal-starting-point) starts with an observable fact about agency. Even communicating a denial of causality relies on an effect on a listener. That is a route to discovering what an actor relies on. It does not place physical regularity above the ethical standard.
@@ -35,7 +40,9 @@ Universally Preferable Behaviour (UPB) enters as a test over **action types acro
 
 Fraud illustrates why the distinction matters. A person may exploit someone else's expectation that a promise will be honored. The successful deception can reveal dependence on trust even while the deceiver rejects the obligation. The research task is to identify the exact incompatibility in the rule or justification. The existence of a useful convention alone leaves that question open.
 
-The reference uses **trust collapse** for the consequences of rejecting reciprocity. A loss of trust can change whether cooperation is reasonable. Any proposed response must itself meet the ethical test. An AI needs separate grounds for defense or restitution and a way to recognize when a threat has ended. Disagreement alone supplies no such grounds.
+The author calls the breakdown of mutual reliance **trust collapse**. In the chair example, Bob expressly rejects the rule when it would restrain him. In less explicit cases, what evidence would let an AI distinguish strategic use of a principle from a mistake about who owns the chair?
+
+[Section 5](CONCEPTS.md#qualifications-raised-by-the-second-collaborator) records a separate design concern raised by a collaborator. An AI must still justify its own response. Suspending cooperation, defending against an ongoing violation and seeking restitution each require their own grounds. A finding of lost trust alone cannot justify an unrestricted response.
 
 ## Scope of the alignment claim
 
