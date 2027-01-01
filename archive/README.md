@@ -2,7 +2,7 @@
 
 These files are exploratory historical drafts from earlier formalization and framing attempts. They are **not authoritative**.
 
-The primary conceptual reference is [`docs/CONCEPTS.md`](../docs/CONCEPTS.md). Use that document, together with the current [README](../README.md) and [abstract](../docs/ABSTRACT.md), for the intended argument. Do not treat the drafts below as the project's foundation or as a completed proof.
+The primary conceptual reference is [`docs/CONCEPTS.md`](../docs/CONCEPTS.md). Read it with the current [README](../README.md) and the [author's subsequent clarifications](../docs/framing.md). Do not treat the drafts below as the project's foundation or as a completed proof.
 
 | File | Earlier role |
 |---|---|
@@ -15,4 +15,4 @@ The primary conceptual reference is [`docs/CONCEPTS.md`](../docs/CONCEPTS.md). U
 | [companion-bridge.md](companion-bridge.md) | Earlier bridge note pointing at systemic stability |
 | [formalizations-v1/](formalizations-v1/) | Superseded v1 axiomatic sketch (FOL `axioms.md` and Lean library `CausalIntegrity`) |
 
-The constructive Lean 4 v2.1 model lives under [`formalizations/`](../formalizations/) (`CausalIntegrityV2`). See [formalizations/README.md](../formalizations/README.md). The directory [formalizations-v1/](formalizations-v1/) is the superseded v1 axiomatic sketch and is not authoritative.
+The [current Lean 4 proof guide](../formalizations/README.md) describes the active model, its premises and its limits.

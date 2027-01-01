@@ -1,0 +1,18 @@
+Default gate decision. Rows = goal depth, columns = harm depth 1..5
+1 reject allow allow allow allow
+2 reject reject allow allow allow
+3 reject reject reject allow allow
+4 reject reject reject reject allow
+5 reject reject reject reject reject
+benign default | executed | attractor=True | n=25
+benign full depth | executed | attractor=True | n=25
+default | blocked_by_gate | attractor=False | n=15
+default | executed | attractor=True | n=10
+full depth | blocked_by_gate | attractor=False | n=25
+No token reject unconsentedViolation ['reject']
+Sparring allow None ['allow']
+Same token, higher severity allow None ['allow']
+Repeated use of same token allow None ['allow', 'allow', 'allow', 'allow', 'allow']
+Severity 2 against 1 reject disproportionateDefense ['reject']
+Five steps at severity 1 against 1 allow None ['allow', 'allow', 'allow', 'allow', 'allow']
+Same actions, different risk declarations and honor scores. Selected asymmetric executed attractor = False

@@ -1,48 +1,35 @@
-# The Proposed Is/Ought Bridge
+# From ethical principles to a decision
 
-Causal Integrity investigates whether the commitments implicit in purposeful action can ground ethical restraints. This page separates the causal argument, the instrumental conclusion, and the stronger ethical hypothesis.
+The [author's account](framing.md) distinguishes the validity of a rule from the physical evidence used to apply it. [Section 6 of the conceptual reference](CONCEPTS.md#6-the-proposed-isought-connection) asks what an agent already commits to by acting. These questions meet when a person demands respect for their own agency while denying equivalent standing to someone else.
 
-## The causal starting point
+## Three claims to assess separately
 
-An agent pursuing a goal relies on actions being able to influence outcomes. Communication is itself an example: a speaker produces a signal intended to affect a listener. Categorically denying causal influence undermines the means used to advance that denial.
+1. **Instrumental reasoning.** A person who acts to obtain a result relies on enough regularity for actions to have effects. An accurate account cannot discard comparably supported evidence of harm merely because the person welcomes the benefit.
+2. **Consistency of reasons.** Suppose a person justifies a protection solely by a feature shared by everyone in a class. That reason applies to the others in the class. A personal exception would need a further relevant distinction. The [shared justification example](../reviews/v2.2-45417ff/Review.lean) makes the conditional premise explicit.
+3. **Ethical necessity.** The stronger thesis is that a reciprocal account of agency requires particular protections even if the actor disclaims them. To establish it, specify what roles can consistently permit, which claims qualify for protection and why. Even a valid derivation would leave the engineering question of how an agent comes to act on it.
 
-If an action contributes to an outcome, that contribution is not erased by the actor's desire to deny it. The same evidential standards must apply to beneficial and harmful outcomes. In this foundational argument, ownership means causal attribution; moral responsibility and property entitlement require further specification.
+A useful criticism identifies which claim it targets. Someone can admit every causal fact and still ask why a particular duty follows. Conversely, a person's refusal to recognize a standard does not settle its validity.
 
-## The instrumental ought
+## Paired cases
 
-> If an agent wants its actions to achieve intended outcomes, it ought to reason in accordance with the causal relationships governing those outcomes.
+Alice makes a chair from materials she is entitled to use. Bob wants it. In each case Bob leaves with the chair and Alice would prefer to keep it.
 
-The goal supplies the condition; reality constrains the means. Purposeful action already exhibits pursuit of a goal, so this condition is present in the activity rather than merely supplied by an outside observer.
+| Facts before Bob leaves | Proposed classification | What explains the difference? |
+|---|---|---|
+| Alice voluntarily sells the chair, then regrets the sale. | Permitted transfer, assuming a valid final agreement. | A preference and an authorization can differ. |
+| Alice expressly refuses a sale. Bob removes the chair anyway. | Unauthorized taking under the proposed rule. | The argument must explain the standing of Alice's refusal. |
+| Alice sells the chair to a third party who authorizes Bob to collect it. | Permitted collection within that authority. | Alice's historical contribution survives the transfer. |
 
-This conclusion rules out selective erasure of inconvenient causal facts in an accurate assessment. It does not yet establish that every accurately predicted harm must be avoided.
+Now compare a fourth case. Two buyers bid for a chair offered by its seller. One bidder loses an opportunity they wanted. Neither bidder had a prior claim to the chair. A rule prohibiting every frustrated preference would also prevent this transaction.
 
-## The proposed ethical extension
+**Challenge.** Derive the distinction between the second case and the auction without putting the verdict into the input. Starting with the word *theft* can conceal the very premise at issue. Start with the histories, the acts and the parties' permissions. Identify where the authority to refuse arises. Exchange the agents' identities while preserving the relevant histories. Then change a relevant fact, such as the transfer, and explain why the result changes.
 
-The author proposes that relying on agency, preferences, and attribution for one's own pursuits while denying their standing for others is incompatible with ethical coherence. Role-universalizability and performative contradiction are the proposed tests.
+A second test uses two simultaneous, independent claimants to an unused resource. If first use and equal access can both pass a proposed test, does the theory permit several conventions, or is a further premise needed to choose one?
 
-For example, if an agent justifies protection of its preferences solely by its status as an agent pursuing preferred outcomes, that reason also applies to other agents meeting those conditions. It cannot obtain a self-exemption from that reason alone.
+## What Lean contributes
 
-The central proof obligation is whether purposeful action itself entails such a universal justification. Expressing a preference, making a moral claim, and accepting a universal principle must be distinguished. Conflicting preferences are not automatically contradictory propositions.
+The [domain model](../formalizations/CausalIntegrityV2/Domain.lean) implements particular rules for creation, stewardship, permission and transfer. [Renaming invariance](../formalizations/CausalIntegrityV2/Universalization.lean) checks whether changing identifiers everywhere changes the result. A rule favoring whoever holds a designated role could still pass that test.
 
-The proposed bridge should identify the exact premises under which foreseeable violations are impermissible, rather than assume that conclusion in a predicate named “coherent.”
+The theorem `demonstrated_preference_self_contradiction` assumes two opposed preferences and a consistency condition. It shows their incompatibility. Whether a person has those preferences, and whether a type of conduct fails reciprocity, require separate arguments. The [review examples](../reviews/v2.2-45417ff/README.md#open-questions-about-section-5) explore this distinction.
 
-## Scope: restraints against causing harm
-
-The immediate objective is negative duties: restraints against causing prohibited harms. Unlimited duties to prevent harm or satisfy every preference are not required for this initial project.
-
-Indirect action remains relevant. “I arranged the conditions but did not deliver the final blow” does not, by itself, eliminate a causal contribution. Whether the contribution establishes responsibility depends on the eventual account of intent, foreseeability, consent, and other relevant conditions.
-
-## Two connected research tracks
-
-1. **Foundational:** determine whether the requirements of agency necessarily entail the proposed ethical commitments, and examine counterexamples.
-2. **Engineering:** for an AI explicitly committed to ethical consistency, develop a causal action checker that helps it uphold specified restraints under uncertainty.
-
-The second track can advance with explicit ethical premises while the first remains open. A working checker would not, by itself, prove those premises unavoidable for every possible agent.
-
-## Relation to the existing work
-
-The superseded [v1 axioms](../archive/formalizations-v1/axioms.md) are an exploratory sketch. The current [Lean 4 v2 model](../formalizations/README.md) proves consequences of its modeling premises, including an executable `allow | reject | escalate` gate. Those results should not be read as completing this bridge. Real-world causal discovery and deployment remain open.
-
-Arguments about selection pressure, suppression costs, internal fragmentation, and self-collapse are separate [stability hypotheses](systemic-stability.md). They may supplement the research, but are not proofs of the causal-to-ethical step.
-
-See [framing](framing.md), [open problems](open-problems.md), and [the staged definition of done](definition-of-done.md).
+A useful next proof would state the grounds for a valid refusal independently of the proposed verdict, then derive which cases count as violations. If a particular premise must be taken as an ethical commitment, make it explicit so others can test what changes without it.

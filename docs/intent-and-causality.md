@@ -1,59 +1,30 @@
-# Intent & Incidental Causality
+# Intent, foreseeability and indirect harm
 
-How the framework treats gray zones (butterfly effects, “I only left the poison out,” long obfuscated chains). Recovered from the formalization thread’s Tier‑1 discussions.
+An agent can deliberately arrange a harmful outcome through a proxy or an environmental change. The last person to touch the resource may be only one contributor. At the same time, tracing every remote physical influence would make ordinary action impossible to evaluate.
 
----
+## A comparison to test
 
-## The problem
+Suppose an agent leaves a hazardous substance where another person can encounter it. Compare three histories with the same eventual injury.
 
-A naïve “direct vs incidental” boolean is too weak:
+| What the agent knew and chose | Question for the account of responsibility |
+|---|---|
+| It selected the location because exposure would advance its goal. | Which part of the plan establishes deliberate use of the harmful path? |
+| It recognized the exposure risk and ignored an available precaution. | What made the risk an unreasonable imposition on someone else? |
+| It followed appropriate precautions and an independent, unforeseen event caused exposure. | Which contribution remains attributable, and what remedy follows under the proposed risk rule? |
 
-- Forest-fire / butterfly-effect cases feel incidental.
-- A superintelligence can construct long, indirect causal chains (proxies, environment shaping, multi-step setups) where responsibility is hard to pin to one node.
+The [conceptual reference](CONCEPTS.md#7-negative-duties-and-indirect-harm) proposes strict attribution and restitution when ordinary reciprocal background risk results in harm. The analysis of responsibility must distinguish that proposal from a finding of deliberate wrongdoing.
 
-If “Direct” is a shallow flag, gray zones become exploit surface.
+## Evidence a planner could supply
 
----
+- What evidence did the agent use to predict success, and what comparable evidence was available about side effects?
+- Compared with a feasible alternative, how did the choice change another person's exposure?
+- Was the consequence required for success, a predictable side effect or a result the agent could not reasonably infer?
+- Who authorized the activity, including any delegation, and was the authorization still valid?
 
-## The poison example (user contribution)
+Foreseeability and a material increase in risk do not by themselves establish intent. A useful test varies the agent's evidence independently of what eventually happened.
 
-> “I simply created poison and left it sitting out in convenient places that would increase the likelihood of causing damage.”
+## What v2.2 represents
 
-**Reply that advanced the framework:** that framing **ignores intent**. To intend harm and take actions that raise the probability of a ledger-violating outcome still fails universality: the agent cannot coherently prefer “I may set up indirect harm chains” while preferring not to be on the receiving end of such chains.
+The [graph traversal](../formalizations/CausalIntegrityV2/CausalDAG.lean) carries the initiating agent through visited downstream events. The [planner](../prototype/planner.py) can compare the supplied graph with an optional reference. Neither reconstructs intent, estimates counterfactual risk from observations or determines which background conditions are material.
 
-So gray-zone *exploitation* is not automatically outside role-universalizability and causal integrity; intentional construction of harm pathways is still a coherency violation.
-
----
-
-## Working formal target (not finished)
-
-Define intentional / teleological contribution roughly as:
-
-1. The agent **foresaw** (or should have under its own predictive model) a path to ledger violation.
-2. The agent **chose** actions that **materially raised** the probability of that path.
-3. The action was **not** authorized by valid consent of the affected property-holder.
-
-Then Axiom‑3 style breaks apply not only to “hand on shovel” but to **engineered indirect paths**.
-
-### Still open (honest)
-
-| Gap | Why it matters |
-|-----|----------------|
-| Computable foreseeability thresholds | Superintelligence-scale prediction horizons |
-| Contribution % / causal graph cuts | Avoid infinite butterfly liability |
-| Deniability vs malice markers | Adversarial agents will muddy intent |
-| Shared sub-agent intent | MoE / tool chains |
-
-See [open-problems.md](open-problems.md) — **Intent + causal contribution** is Tier 1 alongside consent.
-
----
-
-## Relation to forward simulation
-
-The **Internal Ethical Coherence Preference + forward DAG** is the operational answer:
-
-- Do not only classify the last physical contact.
-- Simulate own-action effects several steps out.
-- Reject paths with material risk of axiom violation, including intentional indirect setups.
-
-This is why Principle 6 is not optional polish; it is how intent-sensitive gray zones get checked in practice.
+For a proposed test that varies the quality of the graph independently of the checker, see the [evaluation plan](definition-of-done.md#proposed-experiment).

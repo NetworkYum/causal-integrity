@@ -1,64 +1,27 @@
-# Attack Vectors & Patches (March Gemini Arc)
+# Boundary cases for causal attribution
 
-Two “compiler collisions” against a naïve `Property ↔ Causes ∧ Affects` definition, and the patches derived in Gemini chats 17–18 (user responses + formalization).
+These cases test whether a proposed rule can keep historical contribution, authority over future use and liability distinct. The [current model](../formalizations/CausalIntegrityV2/Domain.lean) takes the event kind as an input. These are questions about how to justify that input and its consequences.
 
----
+## The campfire
 
-## Attack 1 — Butterfly / infinite causality
+A person lights a fire. A drifting ember damages a forest. A rule granting authority over every resource affected by one's actions would let the person acquire the forest through damaging it.
 
-**Naïve rule:** If agent causes action and action affects resource, agent owns resource.
+Keep the actor's contribution in the history. Ask separately who may authorize use of the land, whether the risk was foreseeable and what remedy is owed. Compare an unanticipated gust with a person who deliberately arranged the same result. [Intent and incidental effects](intent-and-causality.md) explains the distinction to test.
 
-**Attack:** Bob lights a campfire. An ember drifts and burns an unowned forest. Does Bob own the charcoal field? Every action affects the universe gravitationally — unbounded ownership sprawl (or absurd theft claims on exhaust).
+## First use
 
-**Patch (user + formalization):**
+A person picks a wild apple. The tree, sunlight and soil all contributed to its existence. The author proposes that a first purposeful appropriation of an unclaimed resource can ground a claim without requiring the actor to have produced every prior condition.
 
-- Distinguish **Direct / teleological** action from **incidental causal exhaust**.
-- Forest fire on *another agent’s* land is not ownership transfer; it is **state violation → Liability**, if unconsented.
-- Bounding box for `Direct(act)` is mandatory for machine implementation.
+The model provides a `homestead` event. A research question remains about when the action qualifies. Try the same example when a prior holder is absent, the history is incomplete, or two people arrive simultaneously. Lack of evidence of an existing claim may reflect a gap in observation.
 
-```
-Property(Sam, forest)
-∧ Causes(Bob, damage)
-∧ ¬Consent(Sam, …)
-→ Liability(Bob, Sam)     # NOT Property(Bob, forest)
-```
+## Shared creation
 
----
+One person forges a blade and another attaches a handle. A joint project, an agreed repair and an unauthorized modification can share that physical sequence. What evidence distinguishes the three?
 
-## Attack 2 — Nature / original appropriation
+The model uses `coCreate` to add a steward and `modify` to preserve existing stewardship. It can represent both people as contributors. It supplies no general rule for translating the agreement into shares or resolving a disagreement over later use.
 
-**Attack:** Bob picks a wild apple. Sam: “You only caused 0.0001% of the apple’s state; cosmology caused the rest. You can’t own it.”
+## A useful counterexample
 
-**Patch (user contribution, chat-18):**
+Give two histories with the same physical outcome. Vary one fact that should matter to authority, permission or responsibility. State the expected decisions before encoding the facts. If the model cannot represent the difference, identify the missing information. If the distinction is representable but the decision is wrong, identify the rule that produces it.
 
-1. **Categorization error** if we treat trees as full moral agents. Ethics is for entities that can communicate and dispute (coma test / agent filter).
-2. Wild resource starts as **Owner = Null**.
-3. First causal agency on Null captures property (homesteading).
-4. Sam waiting until *after* labor then complaining prefers the transformed good without providing causal input — invalid claim on the ledger.
-5. Partial cosmic causality does not create a communicable co-owner; you do not negotiate with the apple.
-
-```
-Owner(r) = Null
-∧ Causes(Bob, act) ∧ Affects(act, r) ∧ First(act, r)
-→ Property(Bob, r)
-```
-
----
-
-## Attack 3 — Shared creation (March Grok merge)
-
-**Scenario:** Bob forges blade, Sam attaches handle. Who owns?
-
-**Resolution (provisional):** Joint / proportional ledger entries; use requires consent of co-owners; disputes → resolution procedure. Causality is additive, not nullifying. Full multi-party ownership remains open in Lean (Axiom 2 is exclusive for the minimal theory).
-
----
-
-## Engineering takeaway
-
-These are not nitpicks. A superintelligence will press:
-
-- “Incidental exhaust” as deniability  
-- “Nature caused it” against appropriation  
-- Partial contribution against exclusive title  
-
-The March arc’s answer: **agent filter + Null capture + liability≠ownership + Direct bound**. Formal thresholds for `Direct` / contribution % remain Tier‑1 open work ([open-problems.md](open-problems.md)).
+[Open problems](open-problems.md) · [Philosophical argument](is-ought-bridge.md) · [Earlier formulation](../archive/foundations-gemini.md)
